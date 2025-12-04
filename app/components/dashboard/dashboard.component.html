@@ -1,0 +1,58 @@
+<section class="space-y-6">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight">Dashboard</h2>
+      <p class="text-sm text-slate-400 mt-1">
+        Quick actions and overview for your Film Rental backend.
+      </p>
+    </div>
+    <div class="flex gap-3">
+      <a routerLink="/films/new"
+         class="inline-flex items-center px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-sm font-medium shadow-md shadow-indigo-500/30 transition">
+        + Add New Film
+      </a>
+      <a routerLink="/films"
+         class="inline-flex items-center px-4 py-2 rounded-xl border border-slate-700 hover:border-slate-500 text-sm font-medium">
+        View Films
+      </a>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-4">
+    <a routerLink="/films"
+       class="group rounded-2xl border border-slate-800 bg-slate-900/60 p-4 hover:border-indigo-500/80 hover:bg-slate-900 transition flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <h3 class="font-semibold">Browse & Filter Films</h3>
+        <span class="text-xs px-2 py-1 rounded-full bg-slate-800 text-slate-300">GET</span>
+      </div>
+      <p class="text-xs text-slate-400 mt-2">
+        Search films by category or language, and inspect basic metadata.
+      </p>
+      <span class="mt-4 text-xs text-indigo-300 group-hover:text-indigo-200">Go to Films →</span>
+    </a>
+
+    <a routerLink="/films/new"
+       class="group rounded-2xl border border-slate-800 bg-slate-900/60 p-4 hover:border-emerald-500/80 hover:bg-slate-900 transition flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <h3 class="font-semibold">Create Film</h3>
+        <span class="text-xs px-2 py-1 rounded-full bg-slate-800 text-emerald-300">POST</span>
+      </div>
+      <p class="text-xs text-slate-400 mt-2">
+        Use a clean form to post new film objects to your Spring Boot backend.
+      </p>
+      <span class="mt-4 text-xs text-emerald-300 group-hover:text-emerald-200">Open Form →</span>
+    </a>
+
+    <a routerLink="/films/by-year"
+       class="group rounded-2xl border border-slate-800 bg-slate-900/60 p-4 hover:border-amber-500/80 hover:bg-slate-900 transition flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <h3 class="font-semibold">Films per Year</h3>
+        <span class="text-xs px-2 py-1 rounded-full bg-slate-800 text-amber-300">GET</span>
+      </div>
+      <p class="text-xs text-slate-400 mt-2">
+        Visualise the number of films released per year based on the backend endpoint.
+      </p>
+      <span class="mt-4 text-xs text-amber-300 group-hover:text-amber-200">View Stats →</span>
+    </a>
+  </div>
+</section>

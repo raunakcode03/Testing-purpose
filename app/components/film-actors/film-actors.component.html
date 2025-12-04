@@ -1,0 +1,69 @@
+<section class="max-w-3xl mx-auto space-y-6">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <h2 class="text-xl font-semibold tracking-tight">Actors for Film #{{ filmId }}</h2>
+      <p class="text-xs text-slate-400 mt-1">
+        Uses <code>/api/films/{{ filmId }}/actors</code> and <code>/api/films/{{ filmId }}/actor</code>.
+      </p>
+    </div>
+    <a routerLink="/films"
+       class="inline-flex items-center px-3 py-2 rounded-xl border border-slate-700 hover:border-slate-500 text-xs font-medium">
+      ← Back to Films
+    </a>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-4">
+    <h3 class="text-sm font-semibold">Assign New Actor</h3>
+    <form [formGroup]="actorForm" (ngSubmit)="submitActor()" class="grid md:grid-cols-3 gap-3 items-end">
+      <div class="md:col-span-1">
+        <label class="block text-xs font-medium text-slate-300 mb-1">First Name</label>
+        <input formControlName="firstName" type="text"
+               class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+      </div>
+      <div class="md:col-span-1">
+        <label class="block text-xs font-medium text-slate-300 mb-1">Last Name</label>
+        <input formControlName="lastName" type="text"
+               class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+      </div>
+      <div class="md:col-span-1">
+        <button type="submit"
+                [disabled]="submitting"
+                class="w-full px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 disabled:opacity-50 text-xs font-medium shadow-md shadow-indigo-500/30 transition">
+          {{ submitting ? 'Assigning...' : 'Assign Actor' }}
+        </button>
+      </div>
+    </form>
+    <div class="text-xs">
+      <span *ngIf="message" class="text-emerald-400">{{ message }}</span>
+      <span *ngIf="error" class="text-red-400">{{ error }}</span>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+    <div class="px-4 py-2 border-b border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+      <span>Existing Actors</span>
+      <span *ngIf="loading">Loading...</span>
+    </div>
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-900/80 border-b border-slate-800 text-slate-300">
+        <tr>
+          <th class="px-4 py-2 text-left text-xs">ID</th>
+          <th class="px-4 py-2 text-left text-xs">First Name</th>
+          <th class="px-4 py-2 text-left text-xs">Last Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let actor of actors" class="border-b border-slate-800/80 hover:bg-slate-900">
+          <td class="px-4 py-2 text-xs text-slate-400">{{ actor.id }}</td>
+          <td class="px-4 py-2">{{ actor.firstName }}</td>
+          <td class="px-4 py-2">{{ actor.lastName }}</td>
+        </tr>
+        <tr *ngIf="!actors.length && !loading">
+          <td colspan="3" class="px-4 py-4 text-xs text-slate-500 text-center">
+            No actors found yet.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

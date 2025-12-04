@@ -1,0 +1,112 @@
+<section class="max-w-3xl mx-auto space-y-6">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <h2 class="text-xl font-semibold tracking-tight">Update Film #{{ filmId }}</h2>
+      <p class="text-xs text-slate-400 mt-1">
+        Use focused controls to hit each backend update endpoint.
+      </p>
+    </div>
+    <a routerLink="/films"
+       class="inline-flex items-center px-3 py-2 rounded-xl border border-slate-700 hover:border-slate-500 text-xs font-medium">
+      ← Back to Films
+    </a>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h3 class="text-sm font-semibold">Category</h3>
+      <input [(ngModel)]="category" type="text"
+             placeholder="Category"
+             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+      <button (click)="updateCategory()"
+              class="w-full px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-medium disabled:opacity-50"
+              [disabled]="updating">
+        Update Category
+      </button>
+      <p class="text-[11px] text-slate-500">PUT /api/films/update/category/{{ filmId }}</p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h3 class="text-sm font-semibold">Language</h3>
+      <input [(ngModel)]="language" type="text"
+             placeholder="Language"
+             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+      <button (click)="updateLanguage()"
+              class="w-full px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-medium disabled:opacity-50"
+              [disabled]="updating">
+        Update Language
+      </button>
+      <p class="text-[11px] text-slate-500">PUT /api/films/update/language/{{ filmId }}</p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h3 class="text-sm font-semibold">Rating</h3>
+      <input [(ngModel)]="rating" type="text"
+             placeholder="Rating"
+             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+      <button (click)="updateRating()"
+              class="w-full px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-medium disabled:opacity-50"
+              [disabled]="updating">
+        Update Rating
+      </button>
+      <p class="text-[11px] text-slate-500">PUT /api/films/update/rating/{{ filmId }}</p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h3 class="text-sm font-semibold">Rental Rate</h3>
+      <input [(ngModel)]="rentalRate" type="number" step="0.01"
+             placeholder="Rental rate"
+             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+      <button (click)="updateRentalRate()"
+              class="w-full px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-medium disabled:opacity-50"
+              [disabled]="updating">
+        Update Rental Rate
+      </button>
+      <p class="text-[11px] text-slate-500">PUT /api/films/update/rentalrate/{{ filmId }}</p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h3 class="text-sm font-semibold">Rental Duration</h3>
+      <input [(ngModel)]="rentalDuration" type="number"
+             placeholder="Rental duration"
+             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+      <button (click)="updateRentalDuration()"
+              class="w-full px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-medium disabled:opacity-50"
+              [disabled]="updating">
+        Update Rental Duration
+      </button>
+      <p class="text-[11px] text-slate-500">PUT /api/films/update/rentaldurtion/{{ filmId }}</p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h3 class="text-sm font-semibold">Release Year</h3>
+      <input [(ngModel)]="releaseYear" type="number"
+             placeholder="Release year"
+             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+      <button (click)="updateReleaseYear()"
+              class="w-full px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-medium disabled:opacity-50"
+              [disabled]="updating">
+        Update Release Year
+      </button>
+      <p class="text-[11px] text-slate-500">PUT /api/films/update/releaseyear/{{ filmId }}</p>
+    </div>
+
+    <div class="md:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h3 class="text-sm font-semibold">Title</h3>
+      <input [(ngModel)]="title" type="text"
+             placeholder="New title"
+             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+      <button (click)="updateTitle()"
+              class="w-full px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-medium disabled:opacity-50"
+              [disabled]="updating">
+        Update Title
+      </button>
+      <p class="text-[11px] text-slate-500">PUT /api/films/update/title/{{ filmId }}</p>
+    </div>
+  </div>
+
+  <div class="text-xs">
+    <span *ngIf="message" class="text-emerald-400">{{ message }}</span>
+    <span *ngIf="error" class="text-red-400">{{ error }}</span>
+  </div>
+</section>

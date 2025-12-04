@@ -1,0 +1,77 @@
+<section class="space-y-6">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <h2 class="text-xl font-semibold tracking-tight">Films</h2>
+      <p class="text-xs text-slate-400 mt-1">
+        Search your films by category or language using backend filters.
+      </p>
+    </div>
+    <a routerLink="/films/new"
+       class="inline-flex items-center px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-xs font-medium shadow-md shadow-indigo-500/30 transition">
+      + Add Film
+    </a>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h3 class="text-sm font-semibold mb-1">Filter by Category</h3>
+      <div class="flex gap-2">
+        <input [(ngModel)]="categoryFilter" type="text" placeholder="e.g. Action"
+               class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+        <button (click)="searchByCategory()"
+                class="px-3 py-2 rounded-xl text-xs font-medium bg-indigo-500 hover:bg-indigo-600 transition">
+          Search
+        </button>
+      </div>
+      <p class="text-[11px] text-slate-500">Uses <code>/api/films/category/{{categoryFilter || '{category}'}}</code></p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+      <h3 class="text-sm font-semibold mb-1">Filter by Language</h3>
+      <div class="flex gap-2">
+        <input [(ngModel)]="languageFilter" type="text" placeholder="e.g. English"
+               class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+        <button (click)="searchByLanguage()"
+                class="px-3 py-2 rounded-xl text-xs font-medium bg-indigo-500 hover:bg-indigo-600 transition">
+          Search
+        </button>
+      </div>
+      <p class="text-[11px] text-slate-500">Uses <code>/api/films/language/{{languageFilter || '{lang}'}}</code></p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-xs text-slate-400">Loading films...</div>
+  <div *ngIf="error" class="text-xs text-red-400">{{ error }}</div>
+
+  <div *ngIf="films.length" class="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-900/80 border-b border-slate-800 text-slate-300">
+        <tr>
+          <th class="px-4 py-2 text-left">ID</th>
+          <th class="px-4 py-2 text-left">Title</th>
+          <th class="px-4 py-2 text-left">Category</th>
+          <th class="px-4 py-2 text-left">Language</th>
+          <th class="px-4 py-2 text-left">Year</th>
+          <th class="px-4 py-2 text-left">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let film of films" class="border-b border-slate-800/80 hover:bg-slate-900">
+          <td class="px-4 py-2 text-xs text-slate-400">{{ film.id }}</td>
+          <td class="px-4 py-2">{{ film.title }}</td>
+          <td class="px-4 py-2 text-xs text-slate-300">{{ film.category }}</td>
+          <td class="px-4 py-2 text-xs text-slate-300">{{ film.language }}</td>
+          <td class="px-4 py-2 text-xs text-slate-300">{{ film.releaseYear }}</td>
+          <td class="px-4 py-2 text-xs">
+            <a [routerLink]="['/films', film.id]" class="text-indigo-300 hover:text-indigo-200 mr-2">Edit</a>
+            <a [routerLink]="['/films', film.id, 'actors']" class="text-emerald-300 hover:text-emerald-200">Actors</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!films.length && !loading && !error" class="text-xs text-slate-500">
+    No films loaded. Use filters above to search.
+  </div>
+</section>
